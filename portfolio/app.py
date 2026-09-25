@@ -26,7 +26,7 @@ from flask_cors import CORS
 
 load_dotenv()
 
-ROOT = Path(__file__).resolve().parent.parent          # portfolio/ (the static site)
+ROOT = Path(__file__).resolve().parent                 # this folder is the static site
 DATA_FILE = Path(__file__).resolve().parent / "messages.json"
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -185,4 +185,4 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
